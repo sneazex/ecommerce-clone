@@ -13,30 +13,45 @@ const slide = function () {
   const sliders = [...carousel.querySelectorAll(".slider")];
 
   const slideTo = function () {
-    console.info(sliders);
     sliders.forEach((slider) => {
       console.info(slider);
-      if (slider.classList.contains("active")) {
-        slider.classList.remove("active");
-        slider.classList.add("hidden");
-      } else {
+      if (slider.classList.contains("default")) {
         slider.classList.add("active");
-        slider.classList.remove("hidden");
+        slider.classList.remove("default");
       }
-
-      slider.classList.remove("hidden");
     });
   };
 
-  const removeHiddenSlide = function () {
+  const slideToHidden = function () {
     sliders.forEach((slider) => {
-      slider.classList.remove("hidden");
+      if (slider.classList.contains("active")) {
+        slider.classList.add("hidden");
+        slider.classList.remove("active");
+      }
+    });
+  };
+
+  const slideToDefault = function () {
+    sliders.forEach((slider) => {
+      if (slider.classList.contains("hidden")) {
+        slider.classList.add("default");
+        slider.classList.remove("hidden");
+      }
     });
   };
   setInterval(() => {
     slideTo();
-    removeHiddenSlide()
-  }, 3000);
-};
+    console.info(1);
+    setTimeout(() => {
+      slideToHidden();
+      console.info(2);
+    }, 3000);
 
+    setTimeout(() => {
+      slideToDefault();
+      console.info(3);
+    }, 6000);
+  }, 9000);
+};
 slide();
+//

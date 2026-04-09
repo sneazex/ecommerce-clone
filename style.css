@@ -19,7 +19,10 @@
   scroll-snap-type: x mandatory; /* 2. Berhenti tepat di slide */
   scroll-behavior: smooth; /* 3. Scroll halus */
   position: absolute;
-  transition: transform .9s ease;
+  transition: all 0.9s ease;
+}
+
+.slider.default {
   transform: translateX(100%);
 }
 
@@ -28,7 +31,7 @@
 }
 
 .slider.hidden {
-   transform: translateX(100%);
+  transform: translateX(-100%);
 }
 
 .slide-img {
@@ -39,4 +42,3 @@
   border-radius: 12px;
   object-fit: cover;
 }
-
