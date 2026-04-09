@@ -1,0 +1,42 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.slides-container {
+  width: 90vw;
+}
+
+.carousel {
+  display: flex;
+  overflow-x: visible; /* 1. Bisa scroll horizontal */
+}
+
+.slider {
+  /* overflow-x: visible; 1. Bisa scroll horizontal */
+  display: block;
+  scroll-snap-type: x mandatory; /* 2. Berhenti tepat di slide */
+  scroll-behavior: smooth; /* 3. Scroll halus */
+  position: absolute;
+  transition: transform .9s ease;
+  transform: translateX(100%);
+}
+
+.slider.active {
+  transform: translateX(0%);
+}
+
+.slider.hidden {
+   transform: translateX(100%);
+}
+
+.slide-img {
+  max-width: 90%;
+  margin-inline: auto;
+  display: block;
+  margin-block: 2rem;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
