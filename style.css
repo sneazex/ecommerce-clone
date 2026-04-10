@@ -1,0 +1,122 @@
+* {
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+}
+
+.container-card {
+  /* background: #000; */
+
+  margin-inline-start: 1rem;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  /* width: auto; */
+  width: 90vw;
+  margin: auto;
+  justify-content: center;
+}
+
+.container {
+  margin-inline-start: 1rem;
+  position: relative;
+  display: flex;
+  width: 250px;
+  height: 350px;
+}
+
+/* Budgate  */
+
+.wrapper {
+  position: absolute;
+  display: inline-block;
+  margin-left: 5px;
+  margin-top: 27px;
+}
+
+.badge {
+  background: red;
+  color: white;
+  padding: 3px 10px;
+  border-top-right-radius: 999px;
+  border-bottom-right-radius: 999px;
+  border-top-left-radius: 339px;
+  border-bottom-left-radius: 339px;
+  font-size: 12px;
+  display: inline-block;
+  /* position:; */
+  z-index: 99;
+  /* left: 22px;
+  top: 2px; */
+
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.badge::after {
+  content: "";
+  position: absolute;
+  /* left: 4%; */
+  /* left: 3.6%; */
+  left: 3.6%;
+  top: 62%;
+  transform: translateY(-50%);
+
+  transform: skewX(30deg);
+
+  width: 16px;
+  height: 12px;
+  background: red; /* warna lebih gelap */
+  /* border-radius: 50%; */
+  border-top-left-radius: 522px;
+  border-bottom-left-radius: 10px;
+
+  z-index: -1;
+}
+
+.card {
+  display: flex;
+  /* flex-wrap: wrap; */
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  height: 100%;
+  width: 100vw;
+  margin: 20px;
+}
+.img-card {
+  flex: 1.3;
+  /* background: #007bff; */
+  width: 100%;
+  height: 70%;
+}
+
+.img-card img {
+  display: block;
+  border-radius: 6px;
+  max-width: 250px;
+  text-align: center;
+  margin: auto;
+}
+
+.text-card {
+  flex: 1;
+  /* background-color: rgb(193, 33, 33); */
+  width: 100%;
+  height: auto;
+
+  display: flex;
+  /* flex-wrap: wrap; */
+  flex-direction: column;
+  gap: 5px;
+  height: 100%;
+  margin: 20px;
+}
+
+.text-card .merek {
+  font-weight: 300;
+  gap: 5px;
+}
+
+.opacity {
+  opacity: 0.8;
+}
