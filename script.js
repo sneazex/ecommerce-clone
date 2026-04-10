@@ -4,54 +4,112 @@ const arrImg = [
   "https://p16-images-comn-sg.tokopedia-static.net/tos-alisg-i-zr7vqa5nfb-sg/img/NsjrJu/2020/9/25/ea701ee6-f36b-473d-b429-4d2a1da0713d.jpg~tplv-zr7vqa5nfb-image.image",
 ];
 
-document.addEventListener("mousedown", function (e) {
-  console.info(e);
-});
-
 const slide = function () {
   const carousel = document.querySelector(".carousel");
   const sliders = [...carousel.querySelectorAll(".slider")];
 
+  //   const slideTo = function () {
+  //     sliders.forEach((slider) => {
+  //       console.info(slider);
+  //       if (slider.classList.contains("default")) {
+  //         slider.classList.add("active");
+  //         slider.classList.remove("default");
+  //       }
+  //     });
+  //   };
+
+  //   const slideToHidden = function () {
+  //     sliders.forEach((slider) => {
+  //       if (slider.classList.contains("active")) {
+  //         slider.classList.add("hidden");
+  //         slider.classList.remove("active");
+  //       }
+  //     });
+  //   };
+
+  //   const slideToNone = function () {
+  //     sliders.forEach((slider) => {
+  //       if (slider.classList.contains("hidden")) {
+  //         slider.classList.add("none");
+  //         slider.classList.remove("hidden");
+  //       }
+  //     });
+  //   };
+
+  //   const slideToDefault = function () {
+  //     sliders.forEach((slider) => {
+  //       if (slider.classList.contains("none")) {
+  //         slider.classList.add("default");
+  //         slider.classList.remove("none");
+  //       }
+  //     });
+  //   };
+
+  // setInterval(() => {
+  //     slideTo();
+  //     console.info(1);
+
+  //     setTimeout(() => {
+  //         slideToHidden();
+  //         console.info(2);
+  //     }, 3000);
+
+  //     setTimeout(() => {
+  //         slideToNone();
+  //         console.info(3);
+  //     }, 4000);
+
+  //     setTimeout(() => {
+  //         slideToDefault();
+  //         console.info(4);
+  //     }, 4300);
+
+  // }, 5000);
+  // };
+
   const slideTo = function () {
     sliders.forEach((slider) => {
       console.info(slider);
+
       if (slider.classList.contains("default")) {
         slider.classList.add("active");
         slider.classList.remove("default");
-      }
-    });
-  };
-
-  const slideToHidden = function () {
-    sliders.forEach((slider) => {
-      if (slider.classList.contains("active")) {
+      } else if (slider.classList.contains("active")) {
         slider.classList.add("hidden");
         slider.classList.remove("active");
+      } else if (slider.classList.contains("hidden")) {
+        slider.classList.add("none");
+        slider.classList.remove("hidden");
+      } else if (slider.classList.contains("none")) {
+        slider.classList.add("default");
+        slider.classList.remove("none");
       }
     });
   };
 
-  const slideToDefault = function () {
-    sliders.forEach((slider) => {
-      if (slider.classList.contains("hidden")) {
-        slider.classList.add("default");
-        slider.classList.remove("hidden");
-      }
-    });
-  };
   setInterval(() => {
     slideTo();
-    console.info(1);
-    setTimeout(() => {
-      slideToHidden();
-      console.info(2);
-    }, 3000);
+  },2000);
 
-    setTimeout(() => {
-      slideToDefault();
-      console.info(3);
-    }, 6000);
-  }, 9000);
+  //   setInterval(() => {
+  //     slideTo();
+  //     console.info(1);
+
+  //     setTimeout(() => {
+  //       slideToHidden();
+  //       console.info(2);
+  //     }, 3000);
+
+  //     setTimeout(() => {
+  //       slideToNone();
+  //       console.info(3);
+  //     }, 4000);
+
+  //     setTimeout(() => {
+  //       slideToDefault();
+  //       console.info(4);
+  //     }, 4300);
+  //   }, 5000);
 };
+
 slide();
-//

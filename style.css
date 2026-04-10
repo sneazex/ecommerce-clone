@@ -2,25 +2,35 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  overflow-x: hidden; /* 1. Bisa scroll horizontal */
 }
 
 .slides-container {
-  width: 90vw;
+max-width: 90vw;
+  margin: auto;
 }
 
 .carousel {
   display: flex;
-  overflow-x: visible; /* 1. Bisa scroll horizontal */
+  gap: 0; /* tidak ada jarak */
+
 }
 
 .slider {
   /* overflow-x: visible; 1. Bisa scroll horizontal */
-  display: block;
+  display: flex;
   scroll-snap-type: x mandatory; /* 2. Berhenti tepat di slide */
   scroll-behavior: smooth; /* 3. Scroll halus */
   position: absolute;
   transition: all 0.9s ease;
+  border-radius: 12px;
+
+  background: #000;
+  margin-block: 2rem;
+   overflow: hidden;  /* gambar terpotong saat melewati batas */
+  
 }
+
 
 .slider.default {
   transform: translateX(100%);
@@ -34,11 +44,20 @@
   transform: translateX(-100%);
 }
 
+.slider.none {
+  transform: translateX(100%);
+  display: none;
+}
+
 .slide-img {
-  max-width: 90%;
+  width: 90vw;
   margin-inline: auto;
   display: block;
-  margin-block: 2rem;
-  border-radius: 12px;
   object-fit: cover;
+
+  
 }
+
+/* .kosong {
+  width: 5vw;
+} */
