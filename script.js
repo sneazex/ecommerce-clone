@@ -69,8 +69,6 @@ const slide = function () {
 
   const slideTo = function () {
     sliders.forEach((slider) => {
-      console.info(slider);
-
       if (slider.classList.contains("default")) {
         slider.classList.add("active");
         slider.classList.remove("default");
@@ -87,9 +85,30 @@ const slide = function () {
     });
   };
 
+  const posisi = function () {
+    sliders.forEach((slider) => {
+      const rectSlider = slider.getBoundingClientRect();
+      const posisiLeft = Math.floor(rectSlider.left);
+      const posisiRight = Math.floor(rectSlider.right);
+      const lebarContainer = innerWidth;
+
+      const hitungElment = (lebarContainer - posisiLeft) * 1;
+
+      console.info((lebarContainer - posisiLeft) * 1, posisiLeft, posisiRight);
+      if (slider.classList.contains("hidden") && hitungElment > posisiRight) {
+        console.info(slider);
+        slider.classList.add("none");
+        slider.classList.remove("hidden");
+      }
+    });
+  };
+
   setInterval(() => {
     slideTo();
-  },2000);
+    setTimeout(() => {
+      posisi();
+    }, 1000);
+  }, 1500);
 
   //   setInterval(() => {
   //     slideTo();

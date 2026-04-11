@@ -6,14 +6,13 @@
 }
 
 .slides-container {
-max-width: 90vw;
+  width: 90vw;
   margin: auto;
 }
 
 .carousel {
   display: flex;
   gap: 0; /* tidak ada jarak */
-
 }
 
 .slider {
@@ -27,13 +26,12 @@ max-width: 90vw;
 
   background: #000;
   margin-block: 2rem;
-   overflow: hidden;  /* gambar terpotong saat melewati batas */
-  
+  overflow: hidden; /* gambar terpotong saat melewati batas */
 }
-
 
 .slider.default {
   transform: translateX(100%);
+  display: none;
 }
 
 .slider.active {
@@ -54,8 +52,6 @@ max-width: 90vw;
   margin-inline: auto;
   display: block;
   object-fit: cover;
-
-  
 }
 
 /* .kosong {
