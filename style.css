@@ -2,17 +2,27 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  overflow-x: hidden; /* 1. Bisa scroll horizontal */
 }
 
 .slides-container {
   width: 90vw;
   margin: auto;
+
 }
 
 .carousel {
   display: flex;
   gap: 0; /* tidak ada jarak */
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+  z-index: 22;
+  position: relative;
+  min-height: 500px;
+  overflow: hidden;
+  /* visibility: hidden;   */
+  /* border-radius: 20px; */
+
 }
 
 .slider {
@@ -21,17 +31,18 @@
   scroll-snap-type: x mandatory; /* 2. Berhenti tepat di slide */
   scroll-behavior: smooth; /* 3. Scroll halus */
   position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
   transition: all 0.9s ease;
   border-radius: 12px;
 
-  background: #000;
+  background: transparent;
   margin-block: 2rem;
-  overflow: hidden; /* gambar terpotong saat melewati batas */
 }
 
 .slider.default {
   transform: translateX(100%);
-  display: none;
 }
 
 .slider.active {
