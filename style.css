@@ -4,43 +4,45 @@
   box-sizing: border-box;
 }
 
+/* Pernt pertama */
 .slides-container {
   width: 90vw;
   margin: auto;
-
 }
 
+/* anak dari perent pertama  */
 .carousel {
-  display: flex;
-  gap: 0; /* tidak ada jarak */
-  overflow: hidden;
+  position: relative;
   width: 100%;
-  position: relative;
-  z-index: 22;
-  position: relative;
   min-height: 500px;
   overflow: hidden;
-  /* visibility: hidden;   */
-  /* border-radius: 20px; */
-
+  z-index: 22;
 }
 
+/* Pernt di setiap slide dan child dari carousel */
 .slider {
-  /* overflow-x: visible; 1. Bisa scroll horizontal */
-  display: flex;
-  scroll-snap-type: x mandatory; /* 2. Berhenti tepat di slide */
-  scroll-behavior: smooth; /* 3. Scroll halus */
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
-  transition: all 0.9s ease;
-  border-radius: 12px;
-
+  display: flex;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
   background: transparent;
   margin-block: 2rem;
+  border-radius: 12px;
+  transition: all 0.9s ease;
 }
 
+/* Img */
+.slide-img {
+  width: 90vw;
+  margin-inline: auto;
+  display: block;
+  object-fit: cover;
+}
+
+/* Animasi Slide */
 .slider.default {
   transform: translateX(100%);
 }
@@ -54,17 +56,36 @@
 }
 
 .slider.none {
-  transform: translateX(100%);
   display: none;
+  transform: translateX(100%);
 }
 
-.slide-img {
-  width: 90vw;
-  margin-inline: auto;
-  display: block;
-  object-fit: cover;
+/* Slide Indicator */
+
+.container-indicator {
+  position: absolute;
+  left: 3%;
+  top: 73%;
 }
 
-/* .kosong {
-  width: 5vw;
+.slide-indicators {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin: .3em;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.5);
+  z-index: 999999999;
+  transition: background-color 0.5 ease;
+}
+
+/* .slide-indicators.slide-indicators-2 {
+  left: 5%;
+}
+.slide-indicators.slide-indicators-1 {
+  left: 7%;
 } */
+
+.active-indicator {
+  background-color: rgba(255, 255, 255, 1);
+}

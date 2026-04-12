@@ -1,34 +1,65 @@
+// Pernt di setiap tiap slide
 const carousel = document.querySelector(".carousel");
+const rectIndicator = document
+  .querySelector(".container-indicator")
+  .getBoundingClientRect();
 
-const imgs = [
-  "https://p16-images-comn-sg.tokopedia-static.net/tos-alisg-i-zr7vqa5nfb-sg/img/home/defaultbanner/59e9ecd0-b91b-40d4-aef8-b1057be0_auto_x2.jpg~tplv-zr7vqa5nfb-image.image",
-  "https://p16-images-comn-sg.tokopedia-static.net/tos-alisg-i-zr7vqa5nfb-sg/img/NsjrJu/2020/9/25/b1d2ed1e-ef80-4d7a-869f-a0394f0629be.jpg~tplv-zr7vqa5nfb-image.image",
-  "https://p16-images-comn-sg.tokopedia-static.net/tos-alisg-i-zr7vqa5nfb-sg/img/NsjrJu/2020/9/25/ea701ee6-f36b-473d-b429-4d2a1da0713d.jpg~tplv-zr7vqa5nfb-image.image",
-];
+// // variabel untuk menambahkan img ke html
+// const imgs = [
+//   "https://p16-images-comn-sg.tokopedia-static.net/tos-alisg-i-zr7vqa5nfb-sg/img/home/defaultbanner/59e9ecd0-b91b-40d4-aef8-b1057be0_auto_x2.jpg~tplv-zr7vqa5nfb-image.image",
+//   "https://p16-images-comn-sg.tokopedia-static.net/tos-alisg-i-zr7vqa5nfb-sg/img/NsjrJu/2020/9/25/b1d2ed1e-ef80-4d7a-869f-a0394f0629be.jpg~tplv-zr7vqa5nfb-image.image",
+//   "https://p16-images-comn-sg.tokopedia-static.net/tos-alisg-i-zr7vqa5nfb-sg/img/NsjrJu/2020/9/25/ea701ee6-f36b-473d-b429-4d2a1da0713d.jpg~tplv-zr7vqa5nfb-image.image",
+// ];
+// const efekSlide = ["default", "active", "none"];
 
-const efekSlide = ["default", "active", "none"];
+// // function untuk Html fragment
+// const fragmentHtml = function (img, efek) {
+//   const html = `
+//       <div class="slider ${efek}">
+//           <img
+//             src="${img}"
+//             alt=""
+//             class="slide-img slide-1"
+//           />
+//         </div>
+//     `;
 
-const fragmentHtml = function (img, efek) {
-  const html = `
-      <div class="slider ${efek}">
-          <img
-            src="${img}"
-            alt=""
-            class="slide-img slide-1"
-          />
-        </div>
-    `;
+//   return html;
+// };
 
-  return html;
-};
+// // Menampilkan gambar di setiap img, tapi di looping menggunakan forEach
+// imgs.forEach((img, i) => {
+//   const html = fragmentHtml(img, efekSlide[i]);
+//   carousel.insertAdjacentHTML("beforeend", html);
+// });
 
-imgs.forEach((img, i) => {
-  const html = fragmentHtml(img, efekSlide[i]);
-  carousel.insertAdjacentHTML("beforeend", html);
-});
-
-const slide = function (img) {
+// Function slide
+const slide = function () {
+  // Menangkep slide di setiap slide
   const sliders = [...carousel.querySelectorAll(".slider")];
+
+  // Indicator slide
+  const indicatorSlide = function () {
+    const indicators = [...carousel.querySelectorAll(".slide-indicators")];
+    const slideNo = [...carousel.querySelectorAll(".slide-img")];
+
+    // Cari slide mana yang aktif (memiliki class active)
+    const activeSlideIndex = slideNo.findIndex((slide) =>
+      slide.parentElement.classList.contains("active"),
+    );
+
+    console.info(activeSlideIndex !== -1);
+
+    if (activeSlideIndex !== -1 && indicators[activeSlideIndex]) {
+      // Hapus semua active-indicator
+      indicators.forEach((ind) => ind.classList.remove("active-indicator"));
+      // Aktifkan indicator yang sesuai
+      indicators[activeSlideIndex].classList.add("active-indicator");
+      console.info(`Active indicator: ${activeSlideIndex}`);
+    }
+  };
+
+  // Memberi animasi di setiap posisi
   const slideTo = function () {
     sliders.forEach((slider) => {
       if (slider.classList.contains("default")) {
@@ -44,9 +75,15 @@ const slide = function (img) {
         slider.classList.add("default");
         slider.classList.remove("none");
       }
+
+      // Untuk indicator slide
+      if (slider.classList.contains("active")) {
+        indicatorSlide();
+      }
     });
   };
 
+  // Untuk mendapatkan posisinya
   const posisi = function () {
     sliders.forEach((slider) => {
       const rectSlider = slider.getBoundingClientRect();
@@ -63,8 +100,11 @@ const slide = function (img) {
     });
   };
 
+  // Untuk mengulang gambar terus menerus
   setInterval(() => {
     slideTo();
+
+    // Memberi efek,agar ketika gambar sudah mendapatkan class none tidak langsung hilang
     setTimeout(() => {
       posisi();
     }, 1000);
