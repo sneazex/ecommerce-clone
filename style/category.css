@@ -1,0 +1,150 @@
+/* open-sauce-one-latin-400-normal */
+@font-face {
+  font-family: "Open Sauce One";
+  src:
+    url(https://cdn.jsdelivr.net/fontsource/fonts/open-sauce-one@latest/latin-400-normal.woff2)
+      format("woff2"),
+    url(https://cdn.jsdelivr.net/fontsource/fonts/open-sauce-one@latest/latin-400-normal.woff)
+      format("woff");
+}
+
+body {
+  font-family: "Open Sauce One";
+}
+
+.container {
+  width: 88%;
+  margin: auto;
+  border-radius: 10px;
+  padding: 20px;
+  border: 1px solid #c4c4c4;
+}
+
+.top {
+  display: flex;
+  margin-bottom: 40px;
+  gap: 20px;
+}
+
+.topup {
+  width: 50%;
+}
+
+.category h1 {
+  font-size: 28px;
+}
+
+.title h3 {
+  font-size: 20px;
+}
+
+.title span {
+  font-size: 14px;
+  margin-top: 13px;
+  color: #00aa5b;
+  padding-left: 8px;
+}
+
+.category h1,
+.title h3 {
+  line-height: 0;
+  margin-bottom: 35px;
+}
+
+.category img {
+  border-radius: 5px;
+}
+
+.topup-menu {
+  border: 1px solid #c4c4c4;
+  padding: 10px;
+  border-radius: 5px;
+  height: 116.11px;
+}
+
+.title {
+  display: flex;
+  gap: 10px;
+}
+
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  border: 1px solid #c4c4c4;
+  padding: 6px 12px;
+  border-radius: 15px;
+}
+
+.badge img {
+  width: 24px;
+  margin-right: 8px;
+}
+
+.badge span {
+  font-size: 14px;
+}
+
+.nav-menu {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #656c7b;
+}
+
+.nav-menu span {
+  padding: 0 24px 5px 24px;
+  font-weight: bold;
+  color: #656c7b;
+}
+
+.nav-menu #pulsa {
+  border-bottom: 2px solid #00aa5b;
+}
+
+.input-menu {
+  display: flex;
+  justify-content: space-between;
+}
+
+.telp,
+.nominal {
+  display: flex;
+  flex-direction: column;
+  margin-top: 15px;
+}
+
+.telp label,
+.nominal label {
+  font-size: 12px;
+  font-weight: bold;
+  color: #656c7b;
+  margin-bottom: 5px;
+}
+
+.telp input,
+.nominal select {
+  padding: 13px 8px;
+  width: 230px;
+  border-radius: 10px;
+  border: 1px solid #c4c4c4;
+}
+
+.telp input:focus {
+  border: 1px solid #00aa5b;
+  outline: none;
+}
+
+.input-menu button {
+  padding: 0 20px;
+  height: 40px;
+  margin-top: 35px;
+  border: none;
+  border-radius: 10px;
+  color: #656c7b;
+  font-weight: bold;
+}
