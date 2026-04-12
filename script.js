@@ -1,13 +1,16 @@
 // Pernt di setiap tiap slide
 const carousel = document.querySelector(".carousel");
 
-// variabel untuk menambahkan img ke html
+// variabel menyimpan img
 const imgs = [
   "https://p16-images-comn-sg.tokopedia-static.net/tos-alisg-i-zr7vqa5nfb-sg/img/home/defaultbanner/59e9ecd0-b91b-40d4-aef8-b1057be0_auto_x2.jpg~tplv-zr7vqa5nfb-image.image",
   "https://p16-images-comn-sg.tokopedia-static.net/tos-alisg-i-zr7vqa5nfb-sg/img/NsjrJu/2020/9/25/b1d2ed1e-ef80-4d7a-869f-a0394f0629be.jpg~tplv-zr7vqa5nfb-image.image",
   "https://p16-images-comn-sg.tokopedia-static.net/tos-alisg-i-zr7vqa5nfb-sg/img/NsjrJu/2020/9/25/ea701ee6-f36b-473d-b429-4d2a1da0713d.jpg~tplv-zr7vqa5nfb-image.image",
 ];
+
+// variabel menyimapan Efek
 const efekSlide = ["default", "active", "none"];
+
 // function untuk Html fragment Img
 const fragmentHtmlImg = function (img, efek) {
   const html = `
@@ -29,6 +32,7 @@ imgs.forEach((img, i) => {
   carousel.insertAdjacentHTML("beforeend", html);
 });
 
+// function untuk Html fragment Indicator
 const fregmentHtmlIndicator = function () {
   const html = `
     <div class="container-indicator">
@@ -43,12 +47,14 @@ fregmentHtmlIndicator();
 
 // Function slide
 const slide = function () {
-  // Menangkep slide di setiap slide
+  // Menaro semua slide ke variable slider
   const sliders = [...carousel.querySelectorAll(".slider")];
 
   // Indicator slide
   const indicatorSlide = function () {
+    // menaro semua indicator ke variabel Indicators
     const indicators = [...carousel.querySelectorAll(".slide-indicators")];
+    // Menaro setiap img ke variabel slide no
     const slideNo = [...carousel.querySelectorAll(".slide-img")];
 
     // Cari slide mana yang aktif (memiliki class active)
@@ -56,14 +62,11 @@ const slide = function () {
       slide.parentElement.classList.contains("active"),
     );
 
-    console.info(activeSlideIndex !== -1);
-
     if (activeSlideIndex !== -1 && indicators[activeSlideIndex]) {
       // Hapus semua active-indicator
       indicators.forEach((ind) => ind.classList.remove("active-indicator"));
       // Aktifkan indicator yang sesuai
       indicators[activeSlideIndex].classList.add("active-indicator");
-      console.info(`Active indicator: ${activeSlideIndex}`);
     }
   };
 
@@ -91,7 +94,7 @@ const slide = function () {
     });
   };
 
-  // Untuk mendapatkan posisinya
+  // Function untuk mendapatkan posisinya
   const posisi = function () {
     sliders.forEach((slider) => {
       const rectSlider = slider.getBoundingClientRect();
