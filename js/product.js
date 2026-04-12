@@ -1,5 +1,5 @@
 // Import data products
-import {dataProduct  } from "./products.js";
+import { dataProduct } from "./products";
 
 // Menangkep container card
 const containerCard = document.querySelector(".container-card");
