@@ -1,0 +1,81 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  height: 58px;
+  width: 100%;
+  position: fixed;
+  border: 1px solid rgb(173, 173, 173);
+}
+
+.kategori {
+  background-color: transparent;
+  cursor: pointer;
+  border: none;
+  font-size: 14px;
+}
+
+.input {
+  width: 55%;
+  border: 1px solid grey;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.input i {
+  margin: 0 10px;
+}
+
+.input input {
+  border: none;
+  padding: 12px 0;
+  width: 90%;
+}
+
+.input input::placeholder {
+  font-size: 14px;
+}
+
+.input input:focus {
+  outline: none;
+}
+
+.auth {
+  border-left: 1px solid grey;
+  padding-left: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.auth button {
+  padding: 7px 16px;
+  font-size: 12px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.masuk {
+  border: 1px solid #00aa5b;
+  color: #00aa5b;
+  background-color: transparent;
+}
+
+.daftar {
+  border: 1px solid #00aa5b;
+  color: white;
+  background-color: #00aa5b;
+}
