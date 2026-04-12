@@ -28,9 +28,7 @@
   display: flex;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
-  background: transparent;
   margin-block: 2rem;
-  border-radius: 12px;
   transition: all 0.9s ease;
 }
 
@@ -62,12 +60,14 @@
 
 /* Slide Indicator */
 
+/* Parent utama */
 .container-indicator {
   position: absolute;
   left: 3%;
   top: 73%;
 }
 
+/* Parent setiap indicator */
 .slide-indicators {
   display: inline-block;
   width: 10px;
@@ -75,17 +75,11 @@
   margin: .3em;
   border-radius: 50%;
   background-color: rgba(255, 255, 255, 0.5);
-  z-index: 999999999;
+  z-index: 999;
   transition: background-color 0.5 ease;
 }
 
-/* .slide-indicators.slide-indicators-2 {
-  left: 5%;
-}
-.slide-indicators.slide-indicators-1 {
-  left: 7%;
-} */
-
+/* Animation */
 .active-indicator {
   background-color: rgba(255, 255, 255, 1);
 }

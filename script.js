@@ -1,37 +1,45 @@
 // Pernt di setiap tiap slide
 const carousel = document.querySelector(".carousel");
-const rectIndicator = document
-  .querySelector(".container-indicator")
-  .getBoundingClientRect();
 
-// // variabel untuk menambahkan img ke html
-// const imgs = [
-//   "https://p16-images-comn-sg.tokopedia-static.net/tos-alisg-i-zr7vqa5nfb-sg/img/home/defaultbanner/59e9ecd0-b91b-40d4-aef8-b1057be0_auto_x2.jpg~tplv-zr7vqa5nfb-image.image",
-//   "https://p16-images-comn-sg.tokopedia-static.net/tos-alisg-i-zr7vqa5nfb-sg/img/NsjrJu/2020/9/25/b1d2ed1e-ef80-4d7a-869f-a0394f0629be.jpg~tplv-zr7vqa5nfb-image.image",
-//   "https://p16-images-comn-sg.tokopedia-static.net/tos-alisg-i-zr7vqa5nfb-sg/img/NsjrJu/2020/9/25/ea701ee6-f36b-473d-b429-4d2a1da0713d.jpg~tplv-zr7vqa5nfb-image.image",
-// ];
-// const efekSlide = ["default", "active", "none"];
+// variabel untuk menambahkan img ke html
+const imgs = [
+  "https://p16-images-comn-sg.tokopedia-static.net/tos-alisg-i-zr7vqa5nfb-sg/img/home/defaultbanner/59e9ecd0-b91b-40d4-aef8-b1057be0_auto_x2.jpg~tplv-zr7vqa5nfb-image.image",
+  "https://p16-images-comn-sg.tokopedia-static.net/tos-alisg-i-zr7vqa5nfb-sg/img/NsjrJu/2020/9/25/b1d2ed1e-ef80-4d7a-869f-a0394f0629be.jpg~tplv-zr7vqa5nfb-image.image",
+  "https://p16-images-comn-sg.tokopedia-static.net/tos-alisg-i-zr7vqa5nfb-sg/img/NsjrJu/2020/9/25/ea701ee6-f36b-473d-b429-4d2a1da0713d.jpg~tplv-zr7vqa5nfb-image.image",
+];
+const efekSlide = ["default", "active", "none"];
+// function untuk Html fragment Img
+const fragmentHtmlImg = function (img, efek) {
+  const html = `
+      <div class="slider ${efek}">
+          <img
+            src="${img}"
+            alt=""
+            class="slide-img slide-1"
+          />
+        </div>
+      `;
 
-// // function untuk Html fragment
-// const fragmentHtml = function (img, efek) {
-//   const html = `
-//       <div class="slider ${efek}">
-//           <img
-//             src="${img}"
-//             alt=""
-//             class="slide-img slide-1"
-//           />
-//         </div>
-//     `;
+  return html;
+};
 
-//   return html;
-// };
+// Menampilkan gambar di setiap img, tapi di looping menggunakan forEach
+imgs.forEach((img, i) => {
+  const html = fragmentHtmlImg(img, efekSlide[i]);
+  carousel.insertAdjacentHTML("beforeend", html);
+});
 
-// // Menampilkan gambar di setiap img, tapi di looping menggunakan forEach
-// imgs.forEach((img, i) => {
-//   const html = fragmentHtml(img, efekSlide[i]);
-//   carousel.insertAdjacentHTML("beforeend", html);
-// });
+const fregmentHtmlIndicator = function () {
+  const html = `
+    <div class="container-indicator">
+          <div class="slide-indicators slide-indicators-1 "></div>
+          <div class="slide-indicators slide-indicators-2 active-indicator"></div>
+          <div class="slide-indicators slide-indicators-3"></div>
+        </div>`;
+
+  carousel.insertAdjacentHTML("beforeend", html);
+};
+fregmentHtmlIndicator();
 
 // Function slide
 const slide = function () {
