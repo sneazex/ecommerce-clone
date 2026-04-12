@@ -1,0 +1,86 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Pernt pertama */
+.slides-container {
+  width: 90vw;
+  margin: auto;
+}
+
+/* anak dari perent pertama  */
+.carousel {
+  position: relative;
+  width: 100%;
+  min-height: 500px;
+  overflow: hidden;
+  z-index: 22;
+}
+
+/* Pernt di setiap slide dan child dari carousel */
+.slider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  margin-block: 2rem;
+  transition: all 0.9s ease;
+}
+
+/* Img */
+.slide-img {
+  width: 90vw;
+  margin-inline: auto;
+  display: block;
+  object-fit: cover;
+}
+
+/* Animasi Slide */
+.slider.default {
+  transform: translateX(100%);
+}
+
+.slider.active {
+  transform: translateX(0%);
+}
+
+.slider.hidden {
+  transform: translateX(-100%);
+}
+
+.slider.none {
+  display: none;
+  transform: translateX(100%);
+}
+
+/* Slide Indicator */
+
+/* Parent utama */
+.container-indicator {
+  position: absolute;
+  left: 3%;
+  top: 73%;
+}
+
+/* Parent setiap indicator */
+.slide-indicators {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin: 0.3em;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.5);
+  z-index: 999;
+  transition: background-color 0.5 ease;
+}
+
+/* Animation */
+.active-indicator {
+  background-color: rgba(255, 255, 255, 1);
+}
+
