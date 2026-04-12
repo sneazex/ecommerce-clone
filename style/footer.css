@@ -1,0 +1,46 @@
+/* open-sauce-one-latin-400-normal */
+@font-face {
+  font-family: "Open Sauce One";
+  src:
+    url(https://cdn.jsdelivr.net/fontsource/fonts/open-sauce-one@latest/latin-400-normal.woff2)
+      format("woff2"),
+    url(https://cdn.jsdelivr.net/fontsource/fonts/open-sauce-one@latest/latin-400-normal.woff)
+      format("woff");
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Open Sauce One";
+}
+
+footer {
+  margin-top: 50px;
+  padding: 16px 32px;
+  border-top: 1px solid #b3bbc9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #656c7b;
+}
+
+.btn-lang {
+  padding: 4px;
+  background-color: #f2f4f7;
+  border-radius: 8px;
+}
+
+.btn-lang button {
+  padding: 4px 16px;
+  font-size: 12px;
+  border: none;
+  color: #656c7b;
+  background-color: transparent;
+}
+
+.btn-lang #fire {
+  background-color: #00aa5b;
+  color: white;
+  border-radius: 6px;
+}
